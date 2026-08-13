@@ -321,13 +321,11 @@ def recommendation(request):
 
         result["features"] = (
             result["category"] + " " +
-            result["activities"] + " " +
-            result["activities"] + " " +
-            result["description"]
+            result["activities"]
         )
 
         activity_text = " ".join(activities) if activities else ""
-        user_features = f"{category} {activity_text} {activity_text}"
+        user_features = f"{category} {activity_text}"
 
         documents = [user_features] + result["features"].tolist()
 
@@ -367,7 +365,7 @@ def recommendation(request):
 
         result = result.sort_values(by="match_score", ascending=False)
 
-        recommendations = result.head(5).to_dict("records")
+        recommendations = result.to_dict("records")
 
     return render(
         request,
