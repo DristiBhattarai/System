@@ -21,14 +21,12 @@ from .models import (
 from .utils import haversine
 
 
-# =========================
-# HOME
-# =========================
+
 def home(request):
     places = Place.objects.filter(featured=True, is_active=True)
     counter, created = VisitorCounter.objects.get_or_create(pk=1)
 
-    # Increment counter ONLY ONCE per browser session
+   
     if not request.session.get("has_visited"):
         request.session["has_visited"] = True
         counter.total_visits += 1
@@ -39,9 +37,7 @@ def home(request):
     return render(request, "home.html", {"places": places})
 
 
-# =========================
-# PLACE DETAIL
-# =========================
+
 def place_detail(request, place_id):
     place = get_object_or_404(Place, place_id=place_id)
     hotels = Hotel.objects.filter(place=place)
@@ -75,9 +71,7 @@ def place_detail(request, place_id):
             "hotspots": hotspots,
         },
     )
-# =========================
-# RECOMMENDATION
-# =========================
+
 def recommendation(request):
 
     recommendations = []
@@ -90,7 +84,7 @@ def recommendation(request):
     budget = ""
     duration = ""
 
-    # 1. Fixed 5 main categories
+
     categories = ["Nature", "Wildlife", "Adventure", "Trekking", "Cultural"]
 
     provinces = Place.objects.filter(is_active=True).values_list("province", flat=True).distinct()
@@ -112,7 +106,7 @@ def recommendation(request):
         budget = request.POST.get("budget_level", "").strip()
         duration = request.POST.get("duration", "").strip()
 
-        # Category is required
+       
         if not category:
             message = "Please select a category."
 
@@ -133,7 +127,7 @@ def recommendation(request):
                 },
             )
 
-        # Save history
+       
         RecommendationHistory.objects.create(
             category=category,
             activities=", ".join(activities),
@@ -142,15 +136,13 @@ def recommendation(request):
             duration=duration,
         )
 
-        # ---------------------------------------
-        # Helper: Exact Form Duration Bucket
-        # ---------------------------------------
+
         def get_exact_duration_bucket(text):
             if not text:
                 return ""
             t = str(text).lower().strip()
 
-            # Handle direct form bucket strings
+            
             if "1-4" in t or "1-3" in t or "2-4" in t or "3-4" in t:
                 return "1-4 days"
             elif "5-9" in t or "4-6" in t or "7-9" in t:
@@ -170,7 +162,7 @@ def recommendation(request):
             else:
                 return "10+ days"
 
-        # Helper: Budget Normalization
+        # Budget Normalization
         def normalize_budget(text):
             if not text:
                 return ""
@@ -187,9 +179,6 @@ def recommendation(request):
                 return "high"
             return str(text).lower().strip()
 
-        # ---------------------------------------
-        # Load Place data into DataFrame
-        # ---------------------------------------
         data = []
 
         for p in Place.objects.filter(is_active=True):
@@ -233,9 +222,8 @@ def recommendation(request):
         df["budget_clean"] = df["budget_level"].apply(normalize_budget)
         user_budget_clean = normalize_budget(budget)
 
-        # ---------------------------------------
-        # Rule-Based Filtering Engine (Strict Bucket Match)
-        # ---------------------------------------
+        # Rule-Based Filtering Engine
+
         def apply_filters(dataframe, cat, prov, dur_bkt, bdg_clean):
             filtered = dataframe.copy()
 
@@ -261,17 +249,15 @@ def recommendation(request):
 
             return filtered
 
-        # ---------------------------------------
         # Progressive Fallback Handling
-        # ---------------------------------------
+
         # Stage 1: Exact match on Category + Province + Duration Bucket + Budget
         result = apply_filters(df, category, province, user_duration_bucket, user_budget_clean)
 
         if not result.empty:
             message = ""
         else:
-            # Stage 2 (Impractical Combo Fallback, e.g. 10+ days with Low budget):
-            # Keeps Duration Bucket strictly intact, relaxes Budget
+            # Stage 2 : Relaxes Budget
             result_relax_budget = apply_filters(df, category, province, user_duration_bucket, None)
             
             if not result_relax_budget.empty:
@@ -288,7 +274,7 @@ def recommendation(request):
                     result = result_relax_duration
                     message = (
                         "No exact matches were found for your selected budget "
-                        "and duration. Showing top recommendations with alternative budgets."
+                        "and duration. Showing top recommendations with alternative duration."
                     )
                 else:
                     # Stage 4: Relax both budget & duration
@@ -298,7 +284,7 @@ def recommendation(request):
                         result = result_cat_prov
                         message = (
                             "No exact matches were found for your selected budget "
-                            "and duration. Showing top recommendations with alternative budgets."
+                            "and duration. Showing top recommendations with alternative budgets and duration."
                         )
                     else:
                         # Stage 5: Relax province
@@ -329,9 +315,8 @@ def recommendation(request):
                                 },
                             )
 
-        # ---------------------------------------
-        # FRIEND'S MATCH SCORING (55% similarity + 15% province + 15% budget + 15% duration)
-        # ---------------------------------------
+
+        # MATCH SCORING (55% similarity + 15% province + 15% budget + 15% duration)
         result = result.copy()
 
         result["features"] = (
@@ -413,9 +398,9 @@ def get_activities(request):
 
     return JsonResponse(sorted(list(activities)), safe=False)
 
-# =========================
+
 # EXPLORE
-# =========================
+
 def explore(request):
     search = request.GET.get("search", "").strip()
     categories = request.GET.getlist("category")
@@ -539,9 +524,8 @@ def explore(request):
     )
 
 
-# =========================
 # ALL PLACES
-# =========================
+
 def all_places(request):
     search = request.GET.get("search", "").strip()
 
@@ -553,8 +537,6 @@ def all_places(request):
             | Q(city__icontains=search)
             | Q(category__icontains=search)
             | Q(province__icontains=search)
-            | Q(activities__icontains=search)
-            | Q(description__icontains=search)
         )
 
     return render(
@@ -567,16 +549,14 @@ def all_places(request):
     )
 
 
-# =========================
+
 # CONTACT
-# =========================
+
 def contact(request):
     return render(request, "contact.html")
 
-
-# =========================
 # LIVE SEARCH API
-# =========================
+
 def search_suggestions(request):
     query = request.GET.get("q", "").strip()
 
@@ -588,8 +568,6 @@ def search_suggestions(request):
         | Q(city__icontains=query)
         | Q(category__icontains=query)
         | Q(province__icontains=query)
-        | Q(activities__icontains=query)
-        | Q(description__icontains=query)
     )[:8]
 
     return JsonResponse(
@@ -606,9 +584,8 @@ def search_suggestions(request):
     )
 
 
-# =========================
+
 # CATEGORY PLACES
-# =========================
 def category_places(request, category):
     places = Place.objects.filter(category__icontains=category, is_active=True)
 
@@ -622,9 +599,8 @@ def category_places(request, category):
     )
 
 
-# =========================
+
 # SUPPORT PAGES
-# =========================
 def emergency(request):
     contacts = EmergencyContact.objects.all()
     return render(request, "emergency.html", {"contacts": contacts})
@@ -643,9 +619,8 @@ def terms_conditions(request):
     return render(request, "terms_conditions.html")
 
 
-# =========================
+
 # WEATHER API
-# =========================
 def get_weather(lat, lon):
     url = (
         f"https://api.openweathermap.org/data/2.5/weather"
@@ -660,22 +635,20 @@ def weather_alert(weather_data):
     main = weather_data["weather"][0]["main"].lower()
 
     if "rain" in main:
-        return "🌧 Heavy Rain Warning"
+        return "🌧 Rainy Weather"
     elif "thunderstorm" in main:
         return "⛈ Thunderstorm Alert"
     elif "fog" in main or "mist" in main:
-        return "🌫 Dense Fog"
+        return "🌫 Foggy Weather"
     elif "clear" in main:
         return "☀ Clear Weather"
     elif "snow" in main:
-        return "❄ Snowfall Alert"
+        return "❄ Snowy Weather"
     else:
         return "🌡 Normal Weather Conditions"
+    
 
-
-# =========================
-# CUSTOM ADMIN LOGOUT VIEW
-# =========================
+# CUSTOM ADMIN LOGOUT VIEW.
 def custom_admin_logout(request):
     from django.contrib.auth import logout
 

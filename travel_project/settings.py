@@ -133,9 +133,7 @@ SESSION_SAVE_EVERY_REQUEST = True
 LOGIN_REDIRECT_URL = '/admin/'
 LOGOUT_REDIRECT_URL = '/admin/login/'
 
-# ==========================================
-# REAL-WORLD POLITRIP ADMIN DASHBOARD CONFIGURATION (JAZZMIN)
-# ==========================================
+
 JAZZMIN_SETTINGS = {
     "site_title": "MeroYatra Admin",
     "site_header": "MeroYatra",

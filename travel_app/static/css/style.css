@@ -1,7 +1,3 @@
-/* ===============================
-   GOOGLE FONT
-================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 *{
@@ -20,10 +16,6 @@ body{
     overflow-x:hidden;
     color:#333;
 }
-
-/* ===============================
-   NAVBAR
-================================ */
 
 .navbar{
     position:absolute;
@@ -65,10 +57,6 @@ body{
     color: #00d26a !important; /* Green */
     font-weight: bold;
 }
-
-/* ===============================
-   HERO SECTION
-================================ */
 
 .hero{
     position: relative;
@@ -139,14 +127,6 @@ body{
 
 }
 
-/* ===============================
-   SEARCH BOX
-================================ */
-
-/* ===============================
-   SECTION TITLE
-================================ */
-
 .recommendation-banner {
     padding: 100px 0;
 }
@@ -167,9 +147,6 @@ body{
     animation: fadeUp .6s ease forwards;
 }
 
-/* ===============================
-   FEATURE CARDS
-================================ */
 
 .feature-card{
 
@@ -202,9 +179,7 @@ body{
     font-weight:600;
 
 }
-/* ===============================
-   POPULAR DESTINATIONS
-================================ */
+
 
 .place-card{
     background:#fff;
@@ -244,14 +219,6 @@ body{
     padding:8px 12px;
     border-radius:20px;
 }
-
-/* ===============================
-   CATEGORY SECTION
-================================ */
-
-/* ===============================
-   CATEGORY SECTION
-================================ */
 
 .category-section{
     background:#f8f9fa;
@@ -306,9 +273,7 @@ body{
 .category-card:hover h5{
     color:#fff;
 }
-/* ===============================
-   STATISTICS
-================================ */
+
 
 .stats{
     background:#198754;
@@ -325,9 +290,6 @@ body{
     font-size:18px;
 }
 
-/* ===============================
-   TRAVEL TIPS
-================================ */
 
 .tip-card{
     background:#fff;
@@ -347,10 +309,6 @@ body{
     color:#198754;
     margin-bottom:20px;
 }
-
-/* ===============================
-   HOTEL SECTION
-================================ */
 
 .hotel-card{
     background:#fff;
@@ -381,12 +339,6 @@ body{
 .hotel-content p{
     color:#666;
 }
-
-
-
-/* ===============================
-   NEWSLETTER
-================================ */
 
 .newsletter{
     background:#198754;
@@ -422,9 +374,6 @@ body{
     width:180px;
 }
 
-/* ===============================
-   FOOTER
-================================ */
 
 footer{
     background:#222;
@@ -466,12 +415,6 @@ footer hr{
 
 
 
-
-
-/* ===============================
-   BUTTONS
-================================ */
-
 .btn{
     transition:.3s;
 }
@@ -480,9 +423,7 @@ footer hr{
     transform:scale(1.05);
 }
 
-/* ===============================
-   SCROLLBAR
-================================ */
+
 
 ::-webkit-scrollbar{
     width:10px;
@@ -496,9 +437,6 @@ footer hr{
 ::-webkit-scrollbar-track{
     background:#eee;
 }
-/* ======================================
-   RESPONSIVE DESIGN
-====================================== */
 
 @media (max-width:992px){
 
@@ -678,9 +616,6 @@ section h2{
 
 }
 
-/* ======================================
-   STICKY NAVBAR
-====================================== */
 
 .navbar.scrolled{
 
@@ -689,10 +624,6 @@ section h2{
     transition:.4s;
 
 }
-
-/* ======================================
-   HOVER EFFECTS
-====================================== */
 
 .feature-card,
 .place-card,
@@ -716,9 +647,6 @@ section h2{
 
 }
 
-/* ======================================
-   IMAGE ZOOM
-====================================== */
 
 .place-card img,
 .hotel-card img{
@@ -734,9 +662,6 @@ section h2{
 
 }
 
-/* ======================================
-   HERO BUTTONS
-====================================== */
 
 .hero-buttons .btn{
 
@@ -750,19 +675,12 @@ section h2{
 
 }
 
-/* ======================================
-   SEARCH BOX
-====================================== */
 
 .search-box{
 
     animation:slideLeft 1.2s;
 
 }
-
-/* ======================================
-   HERO TEXT
-====================================== */
 
 .hero h5{
 
@@ -788,10 +706,6 @@ section h2{
 
 }
 
-/* ======================================
-   SECTION ANIMATION
-====================================== */
-
 .feature-card{
 
     animation:fadeUp 1s;
@@ -809,10 +723,6 @@ section h2{
     animation:fadeUp 1s;
 
 }
-
-/* ======================================
-   KEYFRAMES
-====================================== */
 
 @keyframes fadeUp{
 
@@ -868,9 +778,6 @@ transform:translateX(0);
 
 }
 
-/* ======================================
-   SCROLL TO TOP BUTTON
-====================================== */
 
 #topBtn{
 
@@ -896,9 +803,6 @@ background:#0d6b3c;
 
 }
 
-/* ======================================
-   SELECTION COLOR
-====================================== */
 
 ::selection{
 
@@ -906,11 +810,6 @@ background:#198754;
 color:white;
 
 }
-
-/* ===============================
-   EXPLORE PAGE
-================================ */
-
 
 
 .explore-section{
@@ -930,7 +829,7 @@ color:white;
 }
 
 .view-all-link:hover {
-    color: #00d26a !important;   /* Bootstrap success green */
+    color: #00d26a !important;   
 }
 
 .search-box{
@@ -979,7 +878,6 @@ color:white;
     background:#00b85d;
 }
 
-/* Equal height cards for All Places */
 .all-places-bg{
     background:
         linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
